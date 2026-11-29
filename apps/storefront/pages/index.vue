@@ -69,28 +69,14 @@ const paymentChannels = [
     <section class="sentry-hero-bg" style="color: var(--text)">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-8 space-y-5">
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono-code">
-              <span
-                class="px-2.5 py-1 rounded-full border flex items-center gap-1.5"
-                style="background: var(--surface); border-color: var(--border); color: var(--text)"
-              >
-                <span class="w-2 h-2 rounded-full bg-emerald-500" /> BUKA 24 JAM · OTOMATIS
-              </span>
-              <span
-                class="px-2.5 py-1 rounded-full border"
-                style="background: var(--surface-2); border-color: var(--border); color: var(--muted)"
-              >
-                TANPA DAFTAR AKUN
-              </span>
-            </div>
+          <div class="lg:col-span-7 space-y-5">
 
             <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.12]">
               Topup Game, Pulsa &amp; Voucher Digital Otomatis
             </h1>
 
             <p class="text-sm sm:text-base max-w-2xl leading-[1.75]" style="color: var(--muted)">
-              <strong style="color: var(--text)">UniSell Digital</strong> adalah toko produk digital serba otomatis. Beli pulsa, paket data, token PLN, saldo e-money, hingga topup game — bayar lewat QRIS, Virtual Account, atau e-wallet, pesanan langsung masuk dalam hitungan detik.
+              <strong style="color: var(--text)">KodosShop</strong> adalah toko produk digital serba otomatis. Beli pulsa, paket data, token PLN, saldo e-money, hingga topup game — bayar lewat QRIS, Virtual Account, atau e-wallet, pesanan langsung masuk dalam hitungan detik.
             </p>
 
             <!-- Primary CTA Buttons -->
@@ -146,90 +132,9 @@ const paymentChannels = [
             </form>
           </div>
 
-          <!-- Right: 3D Isometric SVG (Desktop) -->
-          <div class="flex lg:col-span-4 items-center justify-center pt-2 lg:pt-0">
-            <svg viewBox="0 0 440 340" class="w-full max-w-[250px] sm:max-w-[290px] lg:max-w-[320px] overflow-visible">
-              <defs>
-                <linearGradient id="hubRoof" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#DBEAFE" />
-                </linearGradient>
-                <linearGradient id="hubLeft" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#E2E8F0" />
-                  <stop offset="100%" stop-color="#94A3B8" />
-                </linearGradient>
-                <linearGradient id="hubRight" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#F8FAFC" />
-                  <stop offset="100%" stop-color="#CBD5E1" />
-                </linearGradient>
-                <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FDE68A" />
-                  <stop offset="100%" stop-color="#F59E0B" />
-                </linearGradient>
-                <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#93C5FD" />
-                </linearGradient>
-              </defs>
-
-              <g stroke="var(--border)" stroke-width="1">
-                <line x1="30" y1="150" x2="310" y2="312" />
-                <line x1="80" y1="110" x2="360" y2="272" />
-                <line x1="60" y1="240" x2="300" y2="100" />
-                <line x1="140" y1="290" x2="380" y2="150" />
-              </g>
-
-              <polygon points="36,105 196,197 166,215 6,123" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" />
-              <line x1="22" y1="114" x2="180" y2="205" stroke="var(--lp-accent)" stroke-width="2" stroke-dasharray="8 8" opacity="0.75">
-                <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.1s" repeatCount="indefinite" />
-              </line>
-
-              <g>
-                <animateTransform attributeName="transform" type="translate" values="-70,-40; 45,26" dur="3.2s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.82;1" dur="3.2s" repeatCount="indefinite" />
-                <polygon points="118,122 146,138 118,154 90,138" fill="url(#boxTop)" />
-                <polygon points="90,138 118,154 118,180 90,164" fill="#D97706" />
-                <polygon points="146,138 118,154 118,180 146,164" fill="#B45309" />
-              </g>
-
-              <g opacity="0">
-                <animateTransform attributeName="transform" type="translate" values="-70,-40; 45,26" dur="3.2s" begin="1.6s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.82;1" dur="3.2s" begin="1.6s" repeatCount="indefinite" />
-                <polygon points="118,122 146,138 118,154 90,138" fill="url(#boxTop)" />
-                <polygon points="90,138 118,154 118,180 90,164" fill="#D97706" />
-                <polygon points="146,138 118,154 118,180 146,164" fill="#B45309" />
-              </g>
-
-              <g>
-                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-9; 0,0" dur="3.6s" repeatCount="indefinite" />
-                <polygon points="245,98 338,152 245,206 152,152" fill="url(#hubRoof)" />
-                <polygon points="152,152 245,206 245,282 152,228" fill="url(#hubLeft)" />
-                <polygon points="176,184 212,205 212,248 176,227" fill="#EC4899" opacity="0.88">
-                  <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite" />
-                </polygon>
-                <polygon points="338,152 245,206 245,282 338,228" fill="url(#hubRight)" />
-                <polygon points="262,188 328,150 328,170 262,208" fill="#18181B" />
-                <polygon points="260,206 330,166 344,178 274,218" fill="#2555F4" />
-                <polygon points="282,216 312,199 312,243 282,260" fill="#1E1B4B" />
-              </g>
-
-              <g>
-                <animateTransform attributeName="transform" type="translate" values="0,0; 78,44" dur="2.6s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.82;1" dur="2.6s" repeatCount="indefinite" />
-                <ellipse cx="318" cy="244" rx="15" ry="19" fill="url(#coinGrad)" stroke="#2555F4" stroke-width="2" />
-                <text x="318" y="248" text-anchor="middle" fill="#1E1B4B" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="800">Rp</text>
-              </g>
-
-              <g opacity="0">
-                <animateTransform attributeName="transform" type="translate" values="0,0; 78,44" dur="2.6s" begin="1.3s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.82;1" dur="2.6s" begin="1.3s" repeatCount="indefinite" />
-                <ellipse cx="318" cy="244" rx="15" ry="19" fill="url(#coinGrad)" stroke="#EC4899" stroke-width="2" />
-                <text x="318" y="248" text-anchor="middle" fill="#1E1B4B" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="800">Rp</text>
-              </g>
-
-              <text x="64" y="90" fill="var(--lp-accent)" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">STOK RESMI OTOMATIS →</text>
-              <text x="292" y="324" fill="var(--text)" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">KIRIM INSTAN 24 JAM</text>
-            </svg>
+          <!-- Right: Interactive 3D Product Orbit (Mendangak VR) -->
+          <div class="flex lg:col-span-5 items-center justify-center pt-4 lg:pt-0">
+            <HeroOrbit3D />
           </div>
         </div>
       </div>
@@ -287,7 +192,7 @@ const paymentChannels = [
     <!-- ========================================================= -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 mt-8 border-t space-y-6" style="border-color: var(--border)">
       <div>
-        <h2 class="text-base sm:text-lg font-bold">Kenapa Belanja di UniSell Digital?</h2>
+        <h2 class="text-base sm:text-lg font-bold">Kenapa Belanja di KodosShop?</h2>
         <p class="text-sm mt-0.5 leading-relaxed" style="color: var(--muted)">Dirancang agar setiap transaksi digital cepat, transparan, dan aman.</p>
       </div>
 

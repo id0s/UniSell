@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Api\V1\Admin\PaymentGatewayController as AdminPaymentGatewayController;
 use App\Http\Controllers\Api\V1\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Api\V1\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Api\V1\Admin\SubscriptionController as AdminSubscriptionController;
@@ -53,6 +54,7 @@ Route::prefix('v1')->middleware('throttle:120,1')->group(function () {
     Route::prefix('payments')->group(function () {
         Route::post('/', [PaymentController::class, 'create'])->middleware('throttle:30,1');
         Route::post('/webhook', [PaymentController::class, 'webhook']);
+        Route::post('/notification-forwarder', [PaymentController::class, 'notificationForwarder']);
         Route::post('/simulate-paid', [PaymentController::class, 'simulateLocalPaid']);
     });
 
@@ -95,6 +97,13 @@ Route::prefix('v1')->middleware('throttle:120,1')->group(function () {
             Route::post('/orders/{order}/retry', [AdminOrderController::class, 'retry']);
             Route::post('/orders/{order}/manual-deliver', [AdminOrderController::class, 'manualDeliver']);
             Route::post('/orders/{order}/refund', [AdminOrderController::class, 'refund']);
+
+
+            // Payment Gateway Connectors
+            Route::get('/payment-gateways', [AdminPaymentGatewayController::class, 'index']);
+            Route::put('/payment-gateways/{code}', [AdminPaymentGatewayController::class, 'update']);
+            Route::post('/payment-gateways/{code}/activate', [AdminPaymentGatewayController::class, 'activate']);
+            Route::post('/payment-gateways/{code}/test', [AdminPaymentGatewayController::class, 'test']);
 
             // Reports
             Route::get('/reports', [AdminReportController::class, 'summary']);

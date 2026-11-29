@@ -222,7 +222,7 @@ function handleImport() {
             Live Preview
           </div>
           <div class="unisell-card-elevated p-4 space-y-3">
-            <div class="text-sm font-bold" style="color: var(--primary)">UniSell</div>
+            <div class="text-sm font-bold" style="color: var(--primary)">KodosShop</div>
             <div class="text-xs" style="color: var(--muted)">Dashboard Overview</div>
             <div class="text-2xl font-bold font-mono-code">Rp12.500.000</div>
             <div class="text-xs" style="color: var(--success)">+12.8% this month</div>

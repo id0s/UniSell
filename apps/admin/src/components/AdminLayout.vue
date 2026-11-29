@@ -68,7 +68,8 @@ const railItems = [
   { to: '/', label: 'Dashboard', icon: 'home' },
   { to: '/orders', label: 'Orders Inbox', icon: 'inbox' },
   { to: '/products', label: 'Products & Pricing', icon: 'grid' },
-  { to: '/suppliers', label: 'Suppliers & Subs', icon: 'bank' },
+  { to: '/suppliers', label: 'Suppliers', icon: 'bank' },
+  { to: '/payments', label: 'Payment Gateways', icon: 'card' },
   { to: '/appearance', label: 'Theme Manager', icon: 'palette' },
 ];
 
@@ -76,7 +77,8 @@ const subMenuItems = computed(() => [
   { to: '/', label: 'Dashboard', icon: 'home', badge: null },
   { to: '/orders', label: 'Orders Inbox', icon: 'inbox', badge: ordersCount.value || null },
   { to: '/products', label: 'Products & Pricing', icon: 'grid', badge: productsCount.value || null },
-  { to: '/suppliers', label: 'Suppliers & Subs', icon: 'bank', badge: suppliersCount.value || null },
+  { to: '/suppliers', label: 'Suppliers', icon: 'bank', badge: suppliersCount.value || null },
+  { to: '/payments', label: 'Payment Gateways', icon: 'card', badge: null },
   { to: '/appearance', label: 'Theme Manager', icon: 'palette', badge: null },
 ]);
 
@@ -129,7 +131,7 @@ async function handleLogout() {
         >
           ☰
         </button>
-        <span class="font-bold text-sm tracking-tight">UniSell</span>
+        <span class="font-bold text-sm tracking-tight">KodosShop</span>
       </div>
       <span class="text-xs font-medium" style="color: var(--muted)">{{ title }}</span>
     </header>
@@ -151,7 +153,7 @@ async function handleLogout() {
         }"
       >
         <div class="space-y-6 flex flex-col items-center w-full">
-          <span class="font-bold text-sm">us.</span>
+          <span class="font-bold text-sm">ks.</span>
           <nav class="space-y-2 w-full">
             <RouterLink
               v-for="item in railItems"
@@ -214,7 +216,7 @@ async function handleLogout() {
       >
         <div class="space-y-6">
           <div class="px-2.5 flex items-center justify-between">
-            <span class="text-lg font-bold tracking-tight" style="color: var(--text)">UniSell</span>
+            <span class="text-lg font-bold tracking-tight" style="color: var(--text)">KodosShop</span>
             <button type="button" class="text-sm px-2 py-0.5 rounded-lg" style="color: var(--muted)" @click="mobileMenuOpen = false">
               ✕
             </button>
@@ -271,7 +273,7 @@ async function handleLogout() {
               {{ (auth.user?.name || 'A').charAt(0).toUpperCase() }}
             </div>
             <div class="min-w-0">
-              <div class="text-xs font-semibold truncate">{{ auth.user?.name || 'Admin UniSell' }}</div>
+              <div class="text-xs font-semibold truncate">{{ auth.user?.name || 'Admin KodosShop' }}</div>
               <div class="text-[11px] truncate" style="color: var(--muted)">{{ auth.user?.email || 'admin@unisell.local' }}</div>
             </div>
           </div>
@@ -310,7 +312,7 @@ async function handleLogout() {
 
         <div class="space-y-8 w-full flex flex-col items-center">
           <RouterLink to="/" class="no-underline font-bold tracking-tight text-white text-[15px]">
-            us.
+            ks.
           </RouterLink>
 
           <nav class="space-y-2 w-full">
@@ -390,7 +392,7 @@ async function handleLogout() {
     >
       <div class="space-y-6">
         <div class="px-2.5 flex items-center justify-between">
-          <div class="text-lg font-bold tracking-tight" style="color: var(--text)">UniSell</div>
+          <div class="text-lg font-bold tracking-tight" style="color: var(--text)">KodosShop</div>
           <button
             type="button"
             class="text-[11px] px-2 py-0.5 rounded-md border cursor-pointer"
@@ -464,7 +466,7 @@ async function handleLogout() {
             {{ (auth.user?.name || 'A').charAt(0).toUpperCase() }}
           </div>
           <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">{{ auth.user?.name || 'Admin UniSell' }}</div>
+            <div class="text-xs font-semibold truncate">{{ auth.user?.name || 'Admin KodosShop' }}</div>
             <div class="text-[11px] truncate" style="color: var(--muted)">{{ auth.user?.email || 'admin@unisell.local' }}</div>
           </div>
         </div>

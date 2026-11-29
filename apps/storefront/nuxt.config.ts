@@ -20,9 +20,10 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'UniSell Digital — Toko Produk Digital Otomatis',
+      title: 'KodosShop — Toko Produk Digital Otomatis',
       htmlAttrs: { lang: 'id' },
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {

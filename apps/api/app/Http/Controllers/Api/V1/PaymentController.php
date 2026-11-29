@@ -6,7 +6,9 @@ use App\Contracts\PaymentGatewayInterface;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\PaymentTransaction;
+use App\Models\PaymentGateway;
 use App\Services\Payments\MockPaymentGateway;
+use App\Services\Payments\QrisStaticPaymentGateway;
 use App\Services\Payments\PaymentWebhookService;
 use DomainException;
 use Illuminate\Http\JsonResponse;
@@ -62,7 +64,7 @@ class PaymentController extends Controller
     public function webhook(Request $request): JsonResponse
     {
         $rawBody = $request->getContent();
-        $signature = $request->header('X-Webhook-Signature');
+        $signature = $request->header('X-Webhook-Signature') ?? $request->header('X-Callback-Signature') ?? $request->header('x-callback-token') ?? $request->header('X-Airpay-Req-H') ?? (is_string($request->input('signature_key')) ? $request->input('signature_key') : (is_string($request->input('signature')) ? $request->input('signature') : null));
         $payload = $request->all();
 
         try {
@@ -113,5 +115,85 @@ class PaymentController extends Controller
         $result = $this->webhookService->handleWebhook($rawBody, $payload, $signature);
 
         return response()->json(['data' => $result]);
+    }
+
+    /**
+     * Endpoint for Android Notification Forwarder (MacroDroid / Tasker) to auto-confirm
+     * QRIS Statis (Shopee Partner / personal QRIS) payments via unique amount matching.
+     */
+    public function notificationForwarder(Request $request): JsonResponse
+    {
+        $gateway = PaymentGateway::where('code', PaymentGateway::CODE_QRIS_STATIC)->first();
+        $expectedSecret = trim((string) (($gateway?->credentials ?? [])['forwarder_secret'] ?? ''));
+
+        $providedSecret = trim((string) (
+            $request->header('X-Forwarder-Secret')
+            ?? $request->input('secret')
+            ?? ''
+        ));
+
+        if ($expectedSecret === '' || $providedSecret === '' || ! hash_equals($expectedSecret, $providedSecret)) {
+            return response()->json([
+                'error' => [
+                    'code' => 'UNAUTHORIZED_FORWARDER',
+                    'message' => 'X-Forwarder-Secret tidak valid atau belum dikonfigurasi.',
+                ],
+            ], Response::HTTP_UNAUTHORIZED);
+        }
+
+        $amount = $request->filled('amount')
+            ? (int) preg_replace('/[^0-9]/', '', (string) $request->input('amount'))
+            : null;
+
+        if (! $amount || $amount <= 0) {
+            $rawText = (string) ($request->input('text') ?? $request->input('message') ?? $request->input('body') ?? '');
+            $amount = QrisStaticPaymentGateway::extractAmountFromText($rawText);
+        }
+
+        if (! $amount || $amount <= 0) {
+            return response()->json([
+                'error' => [
+                    'code' => 'AMOUNT_NOT_FOUND',
+                    'message' => 'Nominal Rp tidak ditemukan pada teks notifikasi.',
+                ],
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $payment = PaymentTransaction::where('gateway', 'qris_static')
+            ->where('status', PaymentTransaction::STATUS_PENDING)
+            ->where('amount', $amount)
+            ->where('expires_at', '>', now())
+            ->latest()
+            ->first();
+
+        if (! $payment) {
+            return response()->json([
+                'data' => [
+                    'matched' => false,
+                    'detected_amount' => $amount,
+                    'message' => 'Tidak ada pesanan pending dengan nominal tersebut.',
+                ],
+            ]);
+        }
+
+        $payload = [
+            'event_id' => 'notif-'.$payment->ref.'-'.$amount,
+            'payment_ref' => $payment->ref,
+            'status' => 'paid',
+            'amount' => $amount,
+            'fee' => 0,
+        ];
+        $rawBody = json_encode($payload, JSON_THROW_ON_ERROR);
+
+        $result = $this->webhookService->handleWebhook($rawBody, $payload, $expectedSecret);
+
+        return response()->json([
+            'data' => [
+                'matched' => true,
+                'detected_amount' => $amount,
+                'payment_ref' => $payment->ref,
+                'result' => $result,
+            ],
+        ]);
     }
 }

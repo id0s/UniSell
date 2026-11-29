@@ -19,15 +19,10 @@ onMounted(() => {
     >
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
         <NuxtLink to="/" class="flex items-center gap-2.5 no-underline shrink-0">
-          <span
-            class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold font-mono-code"
-            style="background: #141519; color: #FFFFFF"
-          >
-            us.
-          </span>
+          <img src="/logos/kodosshop.svg" alt="KodosShop" class="w-8 h-8 rounded-xl shrink-0" />
           <div class="leading-tight">
             <span class="text-sm sm:text-base font-bold tracking-tight block" style="color: var(--text)">
-              UniSell Digital
+              KodosShop
             </span>
             <span class="text-[10px] hidden sm:block" style="color: var(--muted)">
               Toko Digital Otomatis 24/7
@@ -85,10 +80,8 @@ onMounted(() => {
     <footer class="hidden md:block border-t px-6 py-8 mt-8" style="background: var(--bg); border-color: var(--border)">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs" style="color: var(--muted)">
         <div class="flex items-center gap-2.5">
-          <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold font-mono-code text-white" style="background: #141519">
-            us.
-          </span>
-          <span>© 2026 UniSell Digital — Toko Produk Digital Otomatis 24/7</span>
+          <img src="/logos/kodosshop.svg" alt="KodosShop" class="w-6 h-6 rounded-lg shrink-0" />
+          <span>© 2026 KodosShop — Toko Produk Digital Otomatis 24/7</span>
         </div>
         <div class="flex items-center gap-5">
           <button type="button" class="bg-transparent border-0 p-0 text-xs cursor-pointer" style="color: var(--muted)" @click="howToBuyOpen = true">Cara Belanja</button>
@@ -176,7 +169,7 @@ onMounted(() => {
       >
         <div class="flex items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold">Cara Belanja di UniSell</h3>
+            <h3 class="text-base font-bold">Cara Belanja di KodosShop</h3>
             <p class="text-xs mt-0.5" style="color: var(--muted)">Tanpa daftar akun · Otomatis 24 jam</p>
           </div>
           <button

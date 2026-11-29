@@ -47,7 +47,7 @@ async function handleSubmit() {
           >
             US
           </div>
-          <span class="font-semibold tracking-tight">UniSell Digital</span>
+          <span class="font-semibold tracking-tight">KodosShop</span>
         </div>
 
         <button
