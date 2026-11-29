@@ -314,9 +314,9 @@ onMounted(() => {
   const uTex = gl.getUniformLocation(prog, 'uTex');
 
   // Build physically BENT curved-cylinder mesh for each of the 10 cards (16 curved segments per card!)
-  const R = 1.44;
-  const CARD_H = 1.04;
-  const Y_CENTER = 0.36;
+  const R = 1.50;
+  const CARD_H = 1.14;
+  const Y_CENTER = 0.42;
   const ARC_SPAN = 0.50; // ~28.6 deg curved panel per card
   const SEG = 16;
 
@@ -413,8 +413,8 @@ onMounted(() => {
   let ch = 0;
   function syncSize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(stage!.clientWidth || 400, 200);
-    const h = Math.max(stage!.clientHeight || 325, 200);
+    const w = Math.max(frontCanvas!.clientWidth || stage!.clientWidth || 440, 200);
+    const h = Math.max(frontCanvas!.clientHeight || stage!.clientHeight || 420, 200);
     const pw = Math.round(w * dpr);
     const ph = Math.round(h * dpr);
     if (pw !== cw || ph !== ch) {
@@ -470,12 +470,12 @@ onMounted(() => {
 
     const aspect = cw / Math.max(ch, 1);
     const isNarrow = (stage!.clientWidth || 400) < 360;
-    const proj = makePerspective((isNarrow ? 45 : 42) * (Math.PI / 180), aspect, 0.1, 40);
+    const proj = makePerspective((isNarrow ? 45 : 41) * (Math.PI / 180), aspect, 0.1, 40);
 
     gl!.uniformMatrix4fv(uProj, false, proj);
     gl!.uniform1f(uRotY, rotation);
-    gl!.uniform1f(uCamZ, isNarrow ? 4.6 : 4.22);
-    gl!.uniform1f(uCamY, 0.06);
+    gl!.uniform1f(uCamZ, isNarrow ? 4.35 : 3.92);
+    gl!.uniform1f(uCamY, 0.08);
     gl!.uniform1f(uRadius, R);
 
     // Pass 0: Back half of curved cylinder (behind VR character)
@@ -646,9 +646,10 @@ onBeforeUnmount(() => {
 }
 .orbit-canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: -48px;
+  left: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 64px);
   display: block;
 }
 .center-character {
@@ -661,13 +662,13 @@ onBeforeUnmount(() => {
   filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.3));
 }
 .vr-svg-char {
-  width: 205px;
+  width: 215px;
   height: auto;
   display: block;
 }
 @media (min-width: 640px) {
   .vr-svg-char {
-    width: 252px;
+    width: 266px;
   }
 }
 .head-group {
