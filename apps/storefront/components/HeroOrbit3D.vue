@@ -112,7 +112,6 @@ const headTransform = ref('translateX(0px) rotate(0deg)');
 
 let rafId = 0;
 let rotation = 0;
-let isHovering = false;
 let isDragging = false;
 let dragMoved = false;
 let lastX = 0;
@@ -464,7 +463,7 @@ onMounted(() => {
 
   function animate() {
     syncSize();
-    if (!isDragging && !isHovering) {
+    if (!isDragging) {
       rotation += 0.0052;
     }
 
@@ -528,8 +527,6 @@ onBeforeUnmount(() => {
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
     @pointercancel="onPointerUp"
-    @mouseenter="isHovering = true"
-    @mouseleave="isHovering = false"
   >
     <!-- Soft Ambient Glow synced with active product -->
     <div
