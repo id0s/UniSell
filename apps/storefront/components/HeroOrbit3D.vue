@@ -640,6 +640,8 @@ onBeforeUnmount(() => {
 .hero-orbit-stage {
   cursor: grab;
   touch-action: pan-y;
+  isolation: isolate;
+  z-index: 0;
 }
 .hero-orbit-stage:active {
   cursor: grabbing;
