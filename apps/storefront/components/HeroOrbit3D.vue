@@ -314,9 +314,9 @@ onMounted(() => {
   const uTex = gl.getUniformLocation(prog, 'uTex');
 
   // Build physically BENT curved-cylinder mesh for each of the 10 cards (16 curved segments per card!)
-  const R = 1.44;
-  const CARD_H = 1.02;
-  const Y_CENTER = 0.34;
+  const R = 1.50;
+  const CARD_H = 1.14;
+  const Y_CENTER = 0.42;
   const ARC_SPAN = 0.50; // ~28.6 deg curved panel per card
   const SEG = 16;
 
@@ -470,12 +470,12 @@ onMounted(() => {
 
     const aspect = cw / Math.max(ch, 1);
     const isNarrow = (stage!.clientWidth || 400) < 360;
-    const proj = makePerspective((isNarrow ? 46 : 42) * (Math.PI / 180), aspect, 0.1, 40);
+    const proj = makePerspective((isNarrow ? 45 : 41) * (Math.PI / 180), aspect, 0.1, 40);
 
     gl!.uniformMatrix4fv(uProj, false, proj);
     gl!.uniform1f(uRotY, rotation);
-    gl!.uniform1f(uCamZ, isNarrow ? 4.9 : 4.55);
-    gl!.uniform1f(uCamY, 0.12);
+    gl!.uniform1f(uCamZ, isNarrow ? 4.35 : 3.85);
+    gl!.uniform1f(uCamY, 0.08);
     gl!.uniform1f(uRadius, R);
 
     // Pass 0: Back half of curved cylinder (behind VR character)
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="stageRef"
-    class="hero-orbit-stage relative w-full h-[335px] sm:h-[388px] overflow-visible select-none"
+    class="hero-orbit-stage relative w-full h-[325px] sm:h-[365px] overflow-visible select-none"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
@@ -661,13 +661,13 @@ onBeforeUnmount(() => {
   filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.3));
 }
 .vr-svg-char {
-  width: 218px;
+  width: 215px;
   height: auto;
   display: block;
 }
 @media (min-width: 640px) {
   .vr-svg-char {
-    width: 276px;
+    width: 266px;
   }
 }
 .head-group {
