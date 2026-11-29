@@ -469,13 +469,13 @@ onMounted(() => {
     }
 
     const aspect = cw / Math.max(ch, 1);
-    const isNarrow = (stage!.clientWidth || 400) < 360;
-    const proj = makePerspective((isNarrow ? 45 : 41) * (Math.PI / 180), aspect, 0.1, 40);
+    const isMobile = (stage!.clientWidth || 400) < 500;
+    const proj = makePerspective((isMobile ? 44 : 41) * (Math.PI / 180), aspect, 0.1, 40);
 
     gl!.uniformMatrix4fv(uProj, false, proj);
     gl!.uniform1f(uRotY, rotation);
-    gl!.uniform1f(uCamZ, isNarrow ? 4.35 : 3.92);
-    gl!.uniform1f(uCamY, 0.08);
+    gl!.uniform1f(uCamZ, isMobile ? 4.65 : 3.92);
+    gl!.uniform1f(uCamY, isMobile ? 0.04 : 0.08);
     gl!.uniform1f(uRadius, R);
 
     // Pass 0: Back half of curved cylinder (behind VR character)
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="stageRef"
-    class="hero-orbit-stage relative w-full h-[325px] sm:h-[365px] overflow-visible select-none"
+    class="hero-orbit-stage relative w-full h-[300px] sm:h-[365px] overflow-visible select-none"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
@@ -646,11 +646,19 @@ onBeforeUnmount(() => {
 }
 .orbit-canvas {
   position: absolute;
-  top: -48px;
-  left: -40px;
-  width: calc(100% + 80px);
-  height: calc(100% + 64px);
+  top: -28px;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 40px);
   display: block;
+}
+@media (min-width: 640px) {
+  .orbit-canvas {
+    top: -48px;
+    left: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 64px);
+  }
 }
 .center-character {
   position: absolute;
@@ -662,7 +670,7 @@ onBeforeUnmount(() => {
   filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.3));
 }
 .vr-svg-char {
-  width: 215px;
+  width: 204px;
   height: auto;
   display: block;
 }
