@@ -114,30 +114,58 @@ let rafId = 0;
 let rotation = 0;
 let isDragging = false;
 let dragMoved = false;
+let startX = 0;
+let startY = 0;
 let lastX = 0;
+let startScrollY = 0;
+let downAt = 0;
 
 const activeCard = computed(() => cards[activeIndex.value] ?? cards[0]);
 
 function onPointerDown(e: PointerEvent) {
   isDragging = true;
   dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
   lastX = e.clientX;
-  stageRef.value?.setPointerCapture(e.pointerId);
+  startScrollY = window.scrollY;
+  downAt = Date.now();
+  // Avoid capturing touch pointer so native mobile vertical scrolling stays smooth
+  if (e.pointerType !== 'touch') {
+    stageRef.value?.setPointerCapture(e.pointerId);
+  }
 }
 
 function onPointerMove(e: PointerEvent) {
   if (!isDragging) return;
+  const totalDx = Math.abs(e.clientX - startX);
+  const totalDy = Math.abs(e.clientY - startY);
+  if (totalDx > 6 || totalDy > 6) {
+    dragMoved = true;
+  }
+  // If user is scrolling vertically on touch, let the page scroll without spinning
+  if (e.pointerType === 'touch' && totalDy > totalDx) {
+    return;
+  }
   const dx = e.clientX - lastX;
-  if (Math.abs(dx) > 3) dragMoved = true;
   lastX = e.clientX;
   rotation += dx * 0.008;
+}
+
+function onPointerCancel() {
+  isDragging = false;
+  dragMoved = true;
 }
 
 function onPointerUp(e: PointerEvent) {
   const wasDragging = isDragging;
   isDragging = false;
-  if (wasDragging && !dragMoved) {
-    // Clicking the front-most curved card jumps directly to that product in catalog
+  const movedDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+  const scrolledDist = Math.abs(window.scrollY - startScrollY);
+  const pressDuration = Date.now() - downAt;
+
+  // Only treat as an intentional tap/click if finger/mouse barely moved and page did not scroll
+  if (wasDragging && !dragMoved && movedDist < 8 && scrolledDist < 4 && pressDuration < 260) {
     const card = activeCard.value;
     if (card?.query) {
       router.push(`/products?q=${encodeURIComponent(card.query)}`);
@@ -526,7 +554,7 @@ onBeforeUnmount(() => {
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
-    @pointercancel="onPointerUp"
+    @pointercancel="onPointerCancel"
   >
     <!-- Soft Ambient Glow synced with active product -->
     <div
