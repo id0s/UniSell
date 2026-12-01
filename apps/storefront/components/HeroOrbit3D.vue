@@ -341,9 +341,9 @@ onMounted(() => {
   const uTex = gl.getUniformLocation(prog, 'uTex');
 
   // Build physically BENT curved-cylinder mesh for each of the 10 cards (16 curved segments per card!)
-  const R = 1.50;
-  const CARD_H = 1.12;
-  const Y_CENTER = 0.50;
+  const R = 1.46;
+  const CARD_H = 0.94;
+  const Y_CENTER = 0.64;
   const ARC_SPAN = 0.50; // ~28.6 deg curved panel per card
   const SEG = 16;
 
@@ -501,8 +501,8 @@ onMounted(() => {
 
     gl!.uniformMatrix4fv(uProj, false, proj);
     gl!.uniform1f(uRotY, rotation);
-    gl!.uniform1f(uCamZ, isMobile ? 4.65 : 3.92);
-    gl!.uniform1f(uCamY, isMobile ? 0.04 : 0.08);
+    gl!.uniform1f(uCamZ, isMobile ? 4.75 : 4.10);
+    gl!.uniform1f(uCamY, isMobile ? 0.10 : 0.14);
     gl!.uniform1f(uRadius, R);
 
     // Pass 0: Back half of curved cylinder (behind VR character)
@@ -620,23 +620,21 @@ onBeforeUnmount(() => {
 .center-character {
   position: absolute;
   left: 50%;
-  bottom: -6px;
+  bottom: 0;
   transform: translateX(-50%);
   z-index: 45;
   pointer-events: none;
 }
 .mascot-img {
-  width: 210px;
+  width: 184px;
   height: auto;
   display: block;
   object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.36));
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.36));
 }
 @media (min-width: 640px) {
   .mascot-img {
-    width: 262px;
+    width: 224px;
   }
 }
 </style>
