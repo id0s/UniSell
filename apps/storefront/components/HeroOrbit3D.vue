@@ -342,8 +342,8 @@ onMounted(() => {
 
   // Build physically BENT curved-cylinder mesh for each of the 10 cards (16 curved segments per card!)
   const R = 1.50;
-  const CARD_H = 1.14;
-  const Y_CENTER = 0.42;
+  const CARD_H = 1.12;
+  const Y_CENTER = 0.50;
   const ARC_SPAN = 0.50; // ~28.6 deg curved panel per card
   const SEG = 16;
 
@@ -572,84 +572,14 @@ onBeforeUnmount(() => {
       style="z-index: 20;"
     />
 
-    <!-- Central Larger Stylized Mendangak VR Character -->
+    <!-- Central Dark-Commander Anime Mascot -->
     <div class="center-character">
-      <svg class="vr-svg-char" viewBox="0 0 210 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="ksSuitGrad" x1="105" y1="158" x2="105" y2="215" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="100%" stop-color="#0B1120" />
-          </linearGradient>
-          <linearGradient id="ksNeckGrad" x1="105" y1="115" x2="105" y2="165" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="55%" stop-color="#334155" />
-            <stop offset="100%" stop-color="#1E293B" />
-          </linearGradient>
-          <linearGradient id="ksFaceUpGrad" x1="105" y1="54" x2="105" y2="132" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#64748B" />
-            <stop offset="45%" stop-color="#475569" />
-            <stop offset="100%" stop-color="#1E293B" />
-          </linearGradient>
-          <linearGradient id="ksVisorUpGrad" x1="60" y1="56" x2="150" y2="90" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#0F172A" />
-            <stop offset="50%" :stop-color="activeCard.glow" />
-            <stop offset="100%" stop-color="#0F172A" />
-          </linearGradient>
-          <linearGradient id="ksSkyBeamGrad" x1="105" y1="78" x2="105" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" :stop-color="activeCard.glow" stop-opacity="0.4" />
-            <stop offset="100%" :stop-color="activeCard.glow" stop-opacity="0" />
-          </linearGradient>
-          <clipPath id="ksVisorUpClip">
-            <path d="M62 72 C75 56, 135 56, 148 72 C148 86, 138 92, 105 90 C72 92, 62 86, 62 72 Z" />
-          </clipPath>
-        </defs>
-
-        <!-- Upward Holographic Sightline Cone -->
-        <path d="M66 76 L6 0 L204 0 L144 76 Z" fill="url(#ksSkyBeamGrad)" opacity="0.72" />
-
-        <!-- Shoulders / Jacket -->
-        <path d="M24 215 C32 174 60 158 105 158 C150 158 178 174 186 215 Z" fill="url(#ksSuitGrad)" stroke="#334155" stroke-width="1.6" />
-        <path d="M78 160 L105 182 L132 160" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        <text x="105" y="201" text-anchor="middle" fill="#93C5FD" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, system-ui, sans-serif">ks.</text>
-
-        <!-- Exposed Elongated Neck (Mendangak Pose) -->
-        <path d="M87 124 L84 164 C92 171 118 171 126 164 L123 124 Z" fill="url(#ksNeckGrad)" />
-        <path d="M96 138 C101 142 109 142 114 138" stroke="#64748B" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
-
-        <!-- Animated Head Group (Mendangak + Tracking) -->
-        <g class="head-group" :style="{ transform: headTransform }">
-          <path d="M62 84 C56 62 74 44 105 44 C136 44 154 62 148 84 L144 104 C132 94 78 94 66 104 Z" fill="#0F172A" />
-
-          <rect x="52" y="80" width="10" height="22" rx="5" fill="#1E293B" stroke="#60A5FA" stroke-width="1.5" transform="rotate(-12 57 91)" />
-          <rect x="148" y="80" width="10" height="22" rx="5" fill="#1E293B" stroke="#60A5FA" stroke-width="1.5" transform="rotate(12 153 91)" />
-
-          <!-- Raised Chin & Underside Jaw -->
-          <path d="M65 86 C65 62 80 50 105 50 C130 50 145 62 145 86 C145 108 128 134 105 136 C82 134 65 108 65 86 Z" fill="url(#ksFaceUpGrad)" stroke="#64748B" stroke-width="1.4" />
-          <path d="M74 114 C86 126 124 126 136 114 C128 130 117 136 105 136 C93 136 82 130 74 114 Z" fill="#0F172A" opacity="0.48" />
-
-          <!-- Upward Nose Tip & Smile -->
-          <path d="M100 97 Q105 92 110 97" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
-          <path d="M93 108 C98 113 112 113 117 108" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" />
-
-          <!-- VR Visor Underside Rim -->
-          <path d="M58 76 C72 60, 138 60, 152 76 C152 92, 139 98, 105 96 C71 98, 58 92, 58 76 Z" fill="#0B1120" stroke="#93C5FD" stroke-width="2" />
-          <path d="M66 91 C82 95, 128 95, 144 91" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-
-          <!-- Upward-Facing VR Visor Glass -->
-          <path d="M62 72 C75 56, 135 56, 148 72 C148 86, 138 92, 105 90 C72 92, 62 86, 62 72 Z" fill="url(#ksVisorUpGrad)" />
-
-          <!-- Live Reflection inside Visor -->
-          <g clip-path="url(#ksVisorUpClip)">
-            <rect x="70" y="65" width="14" height="19" rx="3" fill="#FFFFFF" opacity="0.22" transform="rotate(-12 77 74)" />
-            <rect x="96" y="61" width="18" height="23" rx="4" fill="#FFFFFF" opacity="0.34" />
-            <rect x="126" y="65" width="14" height="19" rx="3" fill="#FFFFFF" opacity="0.22" transform="rotate(12 133 74)" />
-            <text x="105" y="79" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, system-ui, sans-serif" opacity="0.95">
-              {{ activeCard.short }}
-            </text>
-            <path d="M68 65 C86 57, 124 57, 142 65" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45" />
-          </g>
-        </g>
-      </svg>
+      <img
+        src="/hero-mascot.png"
+        alt="Maskot KodosShop"
+        class="mascot-img"
+        draggable="false"
+      />
     </div>
 
     <!-- Front Half of Physically Curved 3D Cylinder (in front of character) -->
@@ -694,20 +624,19 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   z-index: 45;
   pointer-events: none;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.3));
 }
-.vr-svg-char {
-  width: 204px;
+.mascot-img {
+  width: 210px;
   height: auto;
   display: block;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.36));
 }
 @media (min-width: 640px) {
-  .vr-svg-char {
-    width: 266px;
+  .mascot-img {
+    width: 262px;
   }
-}
-.head-group {
-  transform-origin: 105px 150px;
-  transition: transform 0.2s ease-out;
 }
 </style>
