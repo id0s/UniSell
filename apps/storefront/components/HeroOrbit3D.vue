@@ -282,6 +282,7 @@ onMounted(() => {
     uniform float uRotY;
     uniform float uCamZ;
     uniform float uCamY;
+    uniform float uIntro;
     varying vec2 vUv;
     varying float vWorldZ;
     void main() {
@@ -292,6 +293,9 @@ onMounted(() => {
         aPos.y,
         -aPos.x * s + aPos.z * c
       );
+      // Smooth popup emergence from the chibi's glowing orb into the 3D crown
+      vec3 orbOrigin = vec3(0.78, -0.18, 0.2);
+      p = mix(orbOrigin, p, uIntro);
       vWorldZ = p.z;
       vUv = aUv;
       vec3 camP = vec3(p.x, p.y - uCamY, p.z - uCamZ);
@@ -336,6 +340,7 @@ onMounted(() => {
   const uRotY = gl.getUniformLocation(prog, 'uRotY');
   const uCamZ = gl.getUniformLocation(prog, 'uCamZ');
   const uCamY = gl.getUniformLocation(prog, 'uCamY');
+  const uIntro = gl.getUniformLocation(prog, 'uIntro');
   const uPass = gl.getUniformLocation(prog, 'uPass');
   const uRadius = gl.getUniformLocation(prog, 'uRadius');
   const uTex = gl.getUniformLocation(prog, 'uTex');
@@ -489,11 +494,21 @@ onMounted(() => {
     }
   }
 
+  const introStart = performance.now();
+  function easeOutBack(t: number) {
+    const c1 = 1.45;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
   function animate() {
     syncSize();
     if (!isDragging) {
       rotation += 0.0052;
     }
+
+    const elapsed = (performance.now() - introStart) / 950;
+    const introVal = elapsed >= 1 ? 1 : easeOutBack(Math.max(0, elapsed));
 
     const aspect = cw / Math.max(ch, 1);
     const isMobile = (stage!.clientWidth || 400) < 500;
@@ -503,6 +518,7 @@ onMounted(() => {
     gl!.uniform1f(uRotY, rotation);
     gl!.uniform1f(uCamZ, isMobile ? 4.75 : 4.10);
     gl!.uniform1f(uCamY, isMobile ? 0.10 : 0.14);
+    gl!.uniform1f(uIntro, introVal);
     gl!.uniform1f(uRadius, R);
 
     // Pass 0: Back half of curved cylinder (behind VR character)
@@ -597,20 +613,6 @@ onBeforeUnmount(() => {
       </svg>
     </div>
 
-    <!-- Floating Gravity Mana Sparks & 4-Point Magic Sparkles -->
-    <div class="pointer-events-none absolute inset-0 overflow-visible" style="z-index: 48;">
-      <span class="magic-spark spark-1" />
-      <span class="magic-spark spark-2" />
-      <span class="magic-spark spark-3" />
-      <span class="magic-spark spark-4" />
-      <span class="magic-spark spark-5" />
-      <span class="magic-spark spark-6" />
-      <svg class="magic-star star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-      <svg class="magic-star star-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-      <svg class="magic-star star-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-      <svg class="magic-star star-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-    </div>
-
     <!-- Back Half of Physically Curved 3D Cylinder (behind character) -->
     <canvas
       ref="backCanvasRef"
@@ -618,7 +620,7 @@ onBeforeUnmount(() => {
       style="z-index: 20;"
     />
 
-    <!-- Central Dark-Commander Anime Mascot -->
+    <!-- Central Dark-Commander Chibi Mascot + Locked Orb Magic Emitter -->
     <div class="center-character">
       <img
         src="/hero-mascot.png"
@@ -626,6 +628,21 @@ onBeforeUnmount(() => {
         class="mascot-img"
         draggable="false"
       />
+
+      <!-- Magic Popup Stream originating directly from the blue-purple orb in his palm -->
+      <div class="orb-emitter pointer-events-none">
+        <span class="orb-core-pulse" />
+        <span class="orb-ripple orb-ripple-1" />
+        <span class="orb-ripple orb-ripple-2" />
+        <span class="orb-pop orb-pop-1" />
+        <span class="orb-pop orb-pop-2" />
+        <span class="orb-pop orb-pop-3" />
+        <span class="orb-pop orb-pop-4" />
+        <span class="orb-pop orb-pop-5" />
+        <svg class="orb-star orb-star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+        <svg class="orb-star orb-star-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+        <svg class="orb-star orb-star-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      </div>
     </div>
 
     <!-- Front Half of Physically Curved 3D Cylinder (in front of character) -->
@@ -708,38 +725,86 @@ onBeforeUnmount(() => {
   animation: spinInner 18s linear infinite;
 }
 
-@keyframes floatSpark {
-  0% { transform: translateY(16px) scale(0.5); opacity: 0; }
-  25% { opacity: 0.9; }
-  80% { opacity: 0.6; }
-  100% { transform: translateY(-76px) scale(1.1); opacity: 0; }
+/* Locked Orb Magic Emitter (positioned directly on the glowing blue-purple orb in his palm) */
+.orb-emitter {
+  position: absolute;
+  left: 89%;
+  top: 34.5%;
+  width: 0;
+  height: 0;
+  overflow: visible;
 }
-.magic-spark {
+
+@keyframes orbBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.95; }
+}
+.orb-core-pulse {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.85) 0%, rgba(139, 92, 246, 0.45) 48%, transparent 72%);
+  filter: blur(4px);
+  animation: orbBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes orbRippleExpand {
+  0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+.orb-ripple {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(147, 197, 253, 0.85);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+  animation: orbRippleExpand 2.6s ease-out infinite;
+}
+.orb-ripple-2 {
+  animation-delay: 1.3s;
+  border-color: rgba(192, 132, 252, 0.8);
+}
+
+/* Energy bubbles & stars popping directly UP & LEFT from the orb into the 3D product crown */
+@keyframes orbPopupArcA {
+  0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.2); opacity: 0; }
+  18% { transform: translate(-50%, -50%) translate(-6px, -24px) scale(1.15); opacity: 1; }
+  65% { transform: translate(-50%, -50%) translate(-38px, -84px) scale(0.9); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) translate(-78px, -126px) scale(0.3); opacity: 0; }
+}
+@keyframes orbPopupArcB {
+  0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.2); opacity: 0; }
+  20% { transform: translate(-50%, -50%) translate(6px, -28px) scale(1.1); opacity: 1; }
+  65% { transform: translate(-50%, -50%) translate(-18px, -88px) scale(0.85); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) translate(-52px, -132px) scale(0.25); opacity: 0; }
+}
+@keyframes orbPopupArcC {
+  0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.2); opacity: 0; }
+  18% { transform: translate(-50%, -50%) translate(-10px, -22px) scale(1.2); opacity: 1; }
+  68% { transform: translate(-50%, -50%) translate(-58px, -78px) scale(0.85); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) translate(-106px, -116px) scale(0.25); opacity: 0; }
+}
+
+.orb-pop {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, #E9D5FF 0%, #A855F7 55%, transparent 100%);
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.85);
-  animation: floatSpark 3.4s ease-in-out infinite;
+  background: radial-gradient(circle, #E0F2FE 0%, #60A5FA 45%, #8B5CF6 85%, transparent 100%);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.95), 0 0 20px rgba(139, 92, 246, 0.65);
 }
-.spark-1 { left: 22%; bottom: 26%; width: 6px; height: 6px; animation-delay: 0s; animation-duration: 3.2s; }
-.spark-2 { left: 31%; bottom: 42%; width: 5px; height: 5px; animation-delay: 0.9s; animation-duration: 3.8s; background: radial-gradient(circle, #E0F2FE 0%, #60A5FA 55%, transparent 100%); box-shadow: 0 0 10px rgba(96, 165, 250, 0.85); }
-.spark-3 { right: 20%; bottom: 38%; width: 7px; height: 7px; animation-delay: 0.4s; animation-duration: 3.0s; }
-.spark-4 { right: 28%; bottom: 22%; width: 5px; height: 5px; animation-delay: 1.5s; animation-duration: 3.6s; }
-.spark-5 { left: 48%; bottom: 54%; width: 5px; height: 5px; animation-delay: 2.1s; animation-duration: 2.9s; background: radial-gradient(circle, #E0F2FE 0%, #38BDF8 55%, transparent 100%); }
-.spark-6 { right: 16%; bottom: 52%; width: 6px; height: 6px; animation-delay: 1.1s; animation-duration: 3.4s; }
+.orb-pop-1 { width: 9px; height: 9px; animation: orbPopupArcA 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: 0s; }
+.orb-pop-2 { width: 7px; height: 7px; animation: orbPopupArcB 2.7s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: 0.55s; }
+.orb-pop-3 { width: 10px; height: 10px; animation: orbPopupArcC 2.9s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: 1.1s; }
+.orb-pop-4 { width: 6px; height: 6px; animation: orbPopupArcA 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: 1.65s; }
+.orb-pop-5 { width: 8px; height: 8px; animation: orbPopupArcB 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; animation-delay: 2.15s; }
 
-@keyframes twinkleStar {
-  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.25; }
-  50% { transform: scale(1.15) rotate(28deg); opacity: 0.95; }
-}
-.magic-star {
+.orb-star {
   position: absolute;
-  color: #C4B5FD;
-  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.85));
-  animation: twinkleStar 2.6s ease-in-out infinite;
+  color: #BAE6FD;
+  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.95));
 }
-.star-1 { left: 16%; top: 34%; width: 13px; height: 13px; animation-delay: 0.2s; }
-.star-2 { right: 15%; top: 40%; width: 15px; height: 15px; color: #93C5FD; animation-delay: 1.0s; }
-.star-3 { left: 25%; bottom: 20%; width: 10px; height: 10px; animation-delay: 1.7s; }
-.star-4 { right: 24%; top: 18%; width: 11px; height: 11px; color: #DDD6FE; animation-delay: 0.6s; }
+.orb-star-1 { width: 13px; height: 13px; animation: orbPopupArcA 2.8s ease-out infinite; animation-delay: 0.3s; }
+.orb-star-2 { width: 11px; height: 11px; color: #DDD6FE; animation: orbPopupArcC 3.0s ease-out infinite; animation-delay: 1.35s; }
+.orb-star-3 { width: 12px; height: 12px; color: #93C5FD; animation: orbPopupArcB 2.6s ease-out infinite; animation-delay: 2.0s; }
 </style>
