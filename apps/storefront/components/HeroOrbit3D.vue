@@ -556,14 +556,60 @@ onBeforeUnmount(() => {
     @pointerup="onPointerUp"
     @pointercancel="onPointerCancel"
   >
-    <!-- Soft Ambient Glow synced with active product -->
+    <!-- Mystic Dual-Tone Gravity Aura behind throne & crown -->
     <div
-      class="pointer-events-none absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-72 sm:w-80 h-40 rounded-full opacity-25 blur-3xl transition-all duration-500"
+      class="magic-aura pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-72 sm:w-88 h-64 rounded-full blur-3xl transition-all duration-500"
       :style="{
-        background: `radial-gradient(circle, ${activeCard.glow} 0%, transparent 70%)`,
+        background: `radial-gradient(circle, rgba(139,92,246,0.34) 0%, ${activeCard.glow}33 45%, transparent 72%)`,
         zIndex: 1,
       }"
     />
+
+    <!-- Rotating Arcane Gravity Magic Circle behind chibi -->
+    <div
+      class="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] sm:w-[300px] sm:h-[300px]"
+      style="z-index: 12;"
+    >
+      <svg class="magic-ring-outer w-full h-full" viewBox="0 0 300 300" fill="none">
+        <defs>
+          <linearGradient id="ksMagicStroke" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#C084FC" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="138" stroke="url(#ksMagicStroke)" stroke-width="1.2" stroke-dasharray="10 6 2 6" />
+        <circle cx="150" cy="150" r="126" stroke="url(#ksMagicStroke)" stroke-width="0.9" opacity="0.65" />
+        <!-- 8-point arcane geometric star -->
+        <polygon points="150,24 176,124 276,150 176,176 150,276 124,176 24,150 124,124" stroke="url(#ksMagicStroke)" stroke-width="0.9" opacity="0.4" />
+        <rect x="61" y="61" width="178" height="178" stroke="url(#ksMagicStroke)" stroke-width="0.8" opacity="0.32" />
+        <rect x="61" y="61" width="178" height="178" transform="rotate(45 150 150)" stroke="url(#ksMagicStroke)" stroke-width="0.8" opacity="0.32" />
+        <!-- Cardinal rune dots -->
+        <circle cx="150" cy="12" r="3" fill="#C084FC" />
+        <circle cx="288" cy="150" r="3" fill="#60A5FA" />
+        <circle cx="150" cy="288" r="3" fill="#C084FC" />
+        <circle cx="12" cy="150" r="3" fill="#60A5FA" />
+      </svg>
+
+      <svg class="magic-ring-inner absolute inset-0 w-full h-full" viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="96" stroke="#A78BFA" stroke-width="1" stroke-dasharray="4 10" opacity="0.55" />
+        <circle cx="150" cy="150" r="84" stroke="#60A5FA" stroke-width="0.8" opacity="0.35" />
+      </svg>
+    </div>
+
+    <!-- Floating Gravity Mana Sparks & 4-Point Magic Sparkles -->
+    <div class="pointer-events-none absolute inset-0 overflow-visible" style="z-index: 48;">
+      <span class="magic-spark spark-1" />
+      <span class="magic-spark spark-2" />
+      <span class="magic-spark spark-3" />
+      <span class="magic-spark spark-4" />
+      <span class="magic-spark spark-5" />
+      <span class="magic-spark spark-6" />
+      <svg class="magic-star star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      <svg class="magic-star star-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      <svg class="magic-star star-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      <svg class="magic-star star-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+    </div>
 
     <!-- Back Half of Physically Curved 3D Cylinder (behind character) -->
     <canvas
@@ -630,11 +676,70 @@ onBeforeUnmount(() => {
   height: auto;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.36));
+  filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.36)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.36));
 }
 @media (min-width: 640px) {
   .mascot-img {
     width: 224px;
   }
 }
+
+/* Arcane Magic Circle & Gravity Particles */
+@keyframes magicPulse {
+  0%, 100% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+}
+.magic-aura {
+  animation: magicPulse 3.8s ease-in-out infinite;
+}
+@keyframes spinOuter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spinInner {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.magic-ring-outer {
+  animation: spinOuter 28s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.45));
+}
+.magic-ring-inner {
+  animation: spinInner 18s linear infinite;
+}
+
+@keyframes floatSpark {
+  0% { transform: translateY(16px) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-76px) scale(1.1); opacity: 0; }
+}
+.magic-spark {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #E9D5FF 0%, #A855F7 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.85);
+  animation: floatSpark 3.4s ease-in-out infinite;
+}
+.spark-1 { left: 22%; bottom: 26%; width: 6px; height: 6px; animation-delay: 0s; animation-duration: 3.2s; }
+.spark-2 { left: 31%; bottom: 42%; width: 5px; height: 5px; animation-delay: 0.9s; animation-duration: 3.8s; background: radial-gradient(circle, #E0F2FE 0%, #60A5FA 55%, transparent 100%); box-shadow: 0 0 10px rgba(96, 165, 250, 0.85); }
+.spark-3 { right: 20%; bottom: 38%; width: 7px; height: 7px; animation-delay: 0.4s; animation-duration: 3.0s; }
+.spark-4 { right: 28%; bottom: 22%; width: 5px; height: 5px; animation-delay: 1.5s; animation-duration: 3.6s; }
+.spark-5 { left: 48%; bottom: 54%; width: 5px; height: 5px; animation-delay: 2.1s; animation-duration: 2.9s; background: radial-gradient(circle, #E0F2FE 0%, #38BDF8 55%, transparent 100%); }
+.spark-6 { right: 16%; bottom: 52%; width: 6px; height: 6px; animation-delay: 1.1s; animation-duration: 3.4s; }
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.15) rotate(28deg); opacity: 0.95; }
+}
+.magic-star {
+  position: absolute;
+  color: #C4B5FD;
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.85));
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+.star-1 { left: 16%; top: 34%; width: 13px; height: 13px; animation-delay: 0.2s; }
+.star-2 { right: 15%; top: 40%; width: 15px; height: 15px; color: #93C5FD; animation-delay: 1.0s; }
+.star-3 { left: 25%; bottom: 20%; width: 10px; height: 10px; animation-delay: 1.7s; }
+.star-4 { right: 24%; top: 18%; width: 11px; height: 11px; color: #DDD6FE; animation-delay: 0.6s; }
 </style>
